@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="After the Tide, a fan-made countdown and tracklist.">
+  <title>After the Tide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      color: #171717;
+      font-family: system-ui, sans-serif;
+    }
+    body { margin: 0; background: #fff; }
+    main {
+      box-sizing: border-box;
+      width: min(100%, 35rem);
+      margin-inline: auto;
+      padding: clamp(48px, 8vw, 96px) 24px 40px;
+    }
+    .brand {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: .45rem;
+      margin: 0 0 clamp(34px, 7vw, 60px);
+      font-size: 1.05rem;
+      font-weight: 650;
+      letter-spacing: -.035em;
+    }
+    .brand img { display: block; }
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(8px, 2.5vw, 28px);
+      margin: 0;
+      text-align: center;
+    }
+    .value, .unit { display: block; }
+    .value {
+      font-size: clamp(2.125rem, 9vw, 5.125rem);
+      font-variant-numeric: tabular-nums;
+      font-weight: 450;
+      letter-spacing: -.065em;
+      line-height: 1;
+    }
+    .unit {
+      margin-top: .75rem;
+      color: #595959;
+      font-size: .6875rem;
+      font-weight: 550;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .tracks {
+      margin: clamp(38px, 7vw, 64px) 0 0;
+      padding: 0;
+      border-top: 1px solid #ebebeb;
+      list-style: none;
+    }
+    .tracks li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #ebebeb;
+      font-size: .9375rem;
+      line-height: 1.35;
+    }
+    .tracks li:last-child { border-bottom: 0; }
+    .feature {
+      color: #595959;
+      font-size: .8125rem;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="brand">
+      <img src="apple-music.png" alt="" width="23" height="23">
+      Apple Music
+    </p>
+    <div class="timer" role="timer" aria-label="Time remaining">
+      <span><span class="value" id="days">–</span><span class="unit">Days</span></span>
+      <span><span class="value" id="hours">–</span><span class="unit">Hours</span></span>
+      <span><span class="value" id="minutes">–</span><span class="unit">Minutes</span></span>
+      <span><span class="value" id="seconds">–</span><span class="unit">Seconds</span></span>
+    </div>
+    <ol class="tracks" id="tracklist" role="list" aria-label="Tracklist">
+    <li><span>Track 01</span><span class="feature">feat. ROSALÍA (unconfirmed)</span></li>
+    <li>Track 02</li>
+    <li>Track 03</li>
+    <li>Track 04</li>
+    <li>Track 05</li>
+    <li>Track 06</li>
+    <li>Track 07</li>
+    <li>Track 08</li>
+    <li>Track 09</li>
+    <li>Track 10</li>
+    <li>Track 11</li>
+    <li>Track 12</li>
+    <li>Track 13</li>
+    <li>Track 14</li>
+    </ol>
+  </main>
+  <script>
+    const deadline = Date.parse('2026-12-25T00:00:00+09:00');
+    const fields = ['days', 'hours', 'minutes', 'seconds'].map(id => document.getElementById(id));
+
+    function updateCountdown() {
+      const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      const values = [
+        Math.floor(remaining / 86400),
+        Math.floor(remaining / 3600) % 24,
+        Math.floor(remaining / 60) % 60,
+        remaining % 60
+      ];
+
+      fields.forEach((field, index) => {
+        const value = String(values[index]).padStart(2, '0');
+        if (field.textContent !== value) field.textContent = value;
+      });
+      if (remaining === 0) clearInterval(ticker);
+    }
+
+    const ticker = setInterval(updateCountdown, 250);
+    updateCountdown();
+  </script>
+</body>
+</html>
